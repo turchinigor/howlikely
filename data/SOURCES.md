@@ -36,3 +36,11 @@ folders shown. Never edit a raw file: fix things in code and write the result to
 - **Downloaded:** 2026-11-17
 - **License:** TODO: check the terms on the WHO page.
 - **Cite:** TODO
+
+## Country codes and regions (no download)
+
+- **From:** the `country-converter` Python package (1.3.2), which ships its own country table.
+- **Used for:** ISO3 codes (for maps) and UN M49 sub-regions (e.g. "Eastern Europe"), matched on
+  the GBD country name. All 204 GBD countries match.
+- **Cite:** Stadler, K. (2017). The country converter coco - a Python package for converting
+  country names between different classification schemes. Journal of Open Source Software, 2(16).
