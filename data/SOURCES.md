@@ -34,8 +34,22 @@ folders shown. Never edit a raw file: fix things in code and write the result to
   (sheets: `Indicators`, 173 rows x 228 columns; `Notes`)
 - **From:** WHO Global status report on road safety 2023. TODO: add the exact download URL.
 - **Downloaded:** 2026-11-17
-- **License:** TODO: check the terms on the WHO page.
-- **Cite:** TODO
+- **Law levels 0-3:** explained in the definitions annex of the report,
+  https://www.who.int/publications/i/item/9789240086517
+- **License:** CC BY-NC-SA 3.0 IGO (from the file's `Notes` sheet).
+- **Cite:** Global status report on road safety 2023: country and territory profiles. Geneva:
+  World Health Organization; 2023.
+
+## `raw/worldbank_gdp/`
+
+- **File:** `gdp_per_capita_ppp_2023.json`
+- **From:** World Bank API,
+  https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.PP.KD?date=2023&format=json&per_page=400
+- **Downloaded:** 2026-12-03 (World Bank data last updated 2026-11-11)
+- **Query:** `NY.GDP.PCAP.PP.KD`, GDP per capita, PPP (constant 2021 international $), 2023
+- **Note:** 8 countries in the WHO join have no 2023 value.
+- **License:** TODO: confirm on the World Bank page (expected CC BY 4.0).
+- **Cite:** World Bank, World Development Indicators, NY.GDP.PCAP.PP.KD.
 
 ## Country codes and regions (no download)
 
