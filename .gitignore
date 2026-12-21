@@ -17,3 +17,6 @@ data/processed/
 
 # Local Claude notes (never commit)
 CLAUDE.local.md
+
+# Secrets (API tokens)
+.env
