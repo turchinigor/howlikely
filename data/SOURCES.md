@@ -51,6 +51,22 @@ folders shown. Never edit a raw file: fix things in code and write the result to
 - **License:** TODO: confirm on the World Bank page (expected CC BY 4.0).
 - **Cite:** World Bank, World Development Indicators, NY.GDP.PCAP.PP.KD.
 
+## `raw/mediacloud/`
+
+- **Files:** `sample_2023_MDA.csv`, `sample_2023_ROU.csv`, `sample_2023_BLR.csv` (5,000 random
+  stories each: id, date, outlet, language, title, url), written by `notebooks/03_news_coverage.ipynb`.
+  `story_counts_2023.csv` is from a first keyword method that was dropped.
+- **From:** Media Cloud search API (`mediacloud` Python package 5.2.0), https://www.mediacloud.org/.
+  Needs a free account; the API token is read from the `MC_API_TOKEN` environment variable.
+- **Downloaded:** 2026-12-16 (first 1,000 per country) and 2026-12-21 (the other 4,000)
+- **Query:** `story_sample("*")`, 2023-01-01 to 2023-12-31. Outlets from the National collections,
+  Moldova 34412319, Romania 34412235 and Belarus 34412217, minus outlets tagged with another country.
+- **Labels:** `processed/crash_labels_2023.csv`, one row per sampled story, labelled from
+  the title by Claude, unsure ones by Igor (see the notebook). Not reproducible by code: keep a copy.
+- **License:** TODO: check Media Cloud's terms of use for publishing counts and titles.
+- **Cite:** Roberts, H. et al. (2021). Media Cloud: Massive Open Source Collection of Global News
+  on the Open Web. Proceedings of the International AAAI Conference on Web and Social Media, 15(1).
+
 ## Country codes and regions (no download)
 
 - **From:** the `country-converter` Python package (1.3.2), which ships its own country table.
