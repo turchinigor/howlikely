@@ -28,6 +28,16 @@ folders shown. Never edit a raw file: fix things in code and write the result to
 - **Note:** the table exports are rounded, so small rates show as 0.00.
 - **License / cite:** as above
 
+## `raw/ihme_gbd2023_road_moldova_years/` (Moldova over time)
+
+- **Files:** `IHME-GBD_2023_DATA-af4f3a37-1.csv`, plus `citation.txt`
+- **From:** IHME GBD Results tool
+- **Downloaded:** 2026-12-23
+- **Query:** Deaths; Number + Rate; Republic of Moldova; 1980-2023; Both / Male / Female;
+  All ages + Age-standardized; Road injuries
+- **Note:** 396 rows, no missing values. The 2023 numbers match `raw/ihme_gbd2023_road/`.
+- **License / cite:** as above
+
 ## `raw/who_gsrrs2023/`
 
 - **File:** `gsrrs23-indicators-for-participating-countries-or-territories.xlsx`
@@ -48,7 +58,8 @@ folders shown. Never edit a raw file: fix things in code and write the result to
 - **Downloaded:** 2026-12-03 (World Bank data last updated 2026-11-11)
 - **Query:** `NY.GDP.PCAP.PP.KD`, GDP per capita, PPP (constant 2021 international $), 2023
 - **Note:** 8 countries in the WHO join have no 2023 value.
-- **License:** TODO: confirm on the World Bank page (expected CC BY 4.0).
+- **License:** CC BY 4.0 (shown on the indicator page, checked 2026-12-23). Give credit and say
+  if the data was changed.
 - **Cite:** World Bank, World Development Indicators, NY.GDP.PCAP.PP.KD.
 
 ## `raw/mediacloud/`
@@ -62,8 +73,11 @@ folders shown. Never edit a raw file: fix things in code and write the result to
 - **Query:** `story_sample("*")`, 2023-01-01 to 2023-12-31. Outlets from the National collections,
   Moldova 34412319, Romania 34412235 and Belarus 34412217, minus outlets tagged with another country.
 - **Labels:** `processed/crash_labels_2023.csv`, one row per sampled story, labelled from
-  the title by Claude, unsure ones by Igor (see the notebook). Not reproducible by code: keep a copy.
-- **License:** TODO: check Media Cloud's terms of use for publishing counts and titles.
+  the title by Claude, unsure ones by Igor (see notebook 03). Not reproducible by code: keep a copy.
+  A copy without titles (`country, id, url, label, where`) is committed as
+  `labels/crash_labels_2023.csv`, exported in notebook 04.
+- **License:** Media Cloud's terms allow publishing counts and analyses. They give no rights to
+  the stories themselves (titles, text), which belong to the outlets, so titles are not committed.
 - **Cite:** Roberts, H. et al. (2021). Media Cloud: Massive Open Source Collection of Global News
   on the Open Web. Proceedings of the International AAAI Conference on Web and Social Media, 15(1).
 
