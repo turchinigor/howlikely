@@ -14,6 +14,8 @@ data/
   SOURCES.md     where every data file comes from
   raw/           downloaded files, untouched (not in git)
   processed/     cleaned tables (not in git)
+  labels/        hand-made crash labels for 15,000 news stories, without titles
+models/          trained crash classifier
 notebooks/       analysis
 src/howlikely/   reusable code (loading, cleaning, risk calculations)
 tests/           tests for src/
@@ -32,3 +34,28 @@ uv add <package>           # add a dependency (--dev for tools)
 ```
 
 In notebooks, pick the `.venv` kernel.
+
+## Crash classifier
+
+`src/howlikely/classify.py` tells from a news title whether the story is about a road crash.
+It was trained on 15,000 random 2023 stories from Moldova, Romania and Belarus (Media Cloud),
+labelled by hand. See `notebooks/04_crash_classifier.ipynb` for how it was built and tested.
+
+```python
+from howlikely import classify
+
+model = classify.load()  # models/crash_classifier.joblib
+model.predict(["Accident grav la Cahul", "Курс рубля"])  # array([ True, False])
+```
+
+On titles it never saw, it found 90% of crash stories, but about 1 in 3 titles it flagged were
+not crashes. Use it for a rough crash share (it runs high), or to pick titles to read, not
+for exact counts. It knows Romanian, Russian and Belarusian titles from 2023; other languages,
+countries or years may work worse.
+
+The model file is a joblib (pickle) file, which can run code when loaded: load only model files
+you trust.
+
+`data/labels/crash_labels_2023.csv` has the labels (`country, id, url, label, where`) without
+titles, since titles belong to the news outlets. To retrain, download the titles again from
+Media Cloud by story id (see [data/SOURCES.md](data/SOURCES.md)).
